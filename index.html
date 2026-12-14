@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>文明实践视频采集</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#192e33;background:#f4f6f5;font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+:root{--muted:#607579;--edge:#dbe4e2;--green:#116959;--dark:#123e39}header{background:#103d38;color:white}
+.nav,main{max-width:1450px;margin:auto;padding:0 4vw}.nav,.row,.spread,.tools,.brand,.metrics,.actions,.tabs{display:flex;align-items:center;gap:10px}.nav,.spread{justify-content:space-between}.nav{height:72px}.brand{font-weight:660;letter-spacing:1px;font-size:20px;gap:13px}.brand svg{width:34px;height:34px}
+main{display:grid;grid-template-columns:338px minmax(0,1fr);gap:22px;margin:25px auto 40px}.panel{background:white;border:1px solid var(--edge);border-radius:14px;overflow:hidden;box-shadow:0 2px 5px #1f423006}aside.panel{padding:21px 22px;align-self:start}.muted,small{color:var(--muted);font-size:12px}.local{color:#c4e6d8;font-size:13px}.local:before{content:'';display:inline-block;border-radius:50%;background:#a4e8be;width:7px;height:7px;margin-right:8px}
+h2,h3,p{margin:0}h2{font-size:18px;letter-spacing:.4px}h3{font-size:14px;font-weight:600}button,textarea,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{padding:7px 14px;border:1px solid #d3dfdc;border-radius:8px;background:white;font-weight:550;white-space:nowrap}button:hover:not(:disabled){background:#ecf6f2;border-color:#81aa9d}button:disabled{cursor:default;opacity:.44}.primary{background:var(--green);color:white;border-color:var(--green)}.primary:hover:not(:disabled){background:#095548}#exit{background:none;border-color:#50817b;color:white;font-size:12px;padding:5px 13px}.quiet{padding:1px 0;color:var(--green);border:0;background:transparent;font-size:13px}#start{width:100%;margin-top:19px;font-size:15px;padding:10px}.danger{color:#a34632}label{cursor:pointer}input[type=checkbox]{accent-color:var(--green);width:16px;height:16px;margin:0;vertical-align:-3px}
+.field{margin:16px 0 7px}.sites,.nums{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sites label{border:1px solid var(--edge);border-radius:8px;padding:8px 10px}.sites label:has(:checked){border-color:#94bfb3;color:var(--dark);background:#eff8f4}.sites input,.opt input{margin-right:7px}input[type=number],select,textarea{border:1px solid #d2dedc;border-radius:7px;outline-color:#227b68;background:white;padding:7px 10px;min-width:0}
+textarea{width:100%;display:block;resize:vertical;min-height:104px;line-height:1.65}input[type=number]{width:100%;margin-top:5px;font-variant-numeric:tabular-nums}.nums{margin:14px 0}.nums label,.tuning{font-size:13px}.opt{display:block;margin:11px 0}.opt input:disabled{opacity:.5}details{border-top:1px solid var(--edge);margin-top:14px;padding-top:11px}summary{cursor:pointer;font-weight:560}select{max-width:100%}.tuning select{width:100%;margin-top:8px}.help{margin-top:10px;line-height:1.65}.content{display:flex;flex-direction:column;gap:17px;min-width:0}.top{padding:20px 23px}.toolbar{flex-wrap:wrap}.tools{flex-wrap:wrap;gap:8px}.tools button,.actions button{font-size:13px}#history{font-size:13px;max-width:245px}.metrics{margin:20px 0 15px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:0}.metric{border-right:1px solid var(--edge);padding-left:25px}.metric:first-child{padding-left:0}.metric:last-child{border:none}.metric label{font-size:13px;color:var(--muted);cursor:default}.value{font-size:30px;font-weight:640;font-variant-numeric:tabular-nums;letter-spacing:-.5px;line-height:1.45}.value span{color:#849390;font-size:17px}.bar{height:6px;border-radius:12px;background:#ebf0ef;margin:10px 0 12px;overflow:hidden}.bar div{background:#278b75;height:100%;transition:width .25s}#status{word-break:break-word;color:var(--green);font-weight:590}#hint{margin:12px 0;color:#784622;background:#fff5e5;border:1px solid #efd7ba;border-radius:8px;padding:10px 13px}.actions{flex-wrap:wrap;gap:8px}.actions button:last-child{margin-left:auto}.tabs{padding:0 21px;border-bottom:1px solid var(--edge);gap:24px}.tabs button{border:none;border-radius:0;border-bottom:3px solid transparent;color:var(--muted);font-size:14px;padding:13px 0 11px}.tabs .selected{border-color:var(--green);color:var(--green);font-weight:650}.table{overflow:auto;max-height:480px;min-height:285px}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}td,th{text-align:left;padding:12px 14px;border-bottom:1px solid #e8eeec;vertical-align:top}th{position:sticky;top:0;background:#f6f8f7;color:#526863;font-weight:550;white-space:nowrap}td{min-width:72px;max-width:190px;overflow-wrap:anywhere}td.wide{min-width:165px;max-width:340px}a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline}.empty{padding:62px 24px;text-align:center;color:#607579;font-size:13px}.empty h3{font-size:16px;margin:9px 0 4px;color:#304b4b}.foot{color:var(--muted);background:#fbfcfc;padding:11px 20px;border-top:1px solid var(--edge);font-size:12px}
+.logline{font-size:13px;padding:9px 20px;border-bottom:1px solid #e8eeec;white-space:pre-wrap;overflow-wrap:anywhere}
+#notice{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);max-width:90vw;background:#153c39;color:white;padding:12px 20px;border-radius:10px;z-index:5}#note{font-size:12px;color:var(--muted);padding:0 3px}#restore{font-weight:600;color:var(--green)}
+[hidden]{display:none!important}@media(max-width:1040px){main{padding:0 20px;grid-template-columns:305px minmax(0,1fr);gap:15px}.metric{padding-left:12px}.top{padding:16px}.nav{padding:0 20px}.local{display:none}}@media(max-width:790px){main{grid-template-columns:1fr}.brand{font-size:17px}.value{font-size:24px}.metric label{font-size:12px}}
+</style></head>
+<body>
+<header><div class="nav"><div class="brand"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect x="2" y="2" width="32" height="32" rx="9" fill="#bdecd2"/><path d="M12 11L23 17L12 23Z" fill="#103d38"/><path d="M10 27H26M26 11V22" stroke="#103d38" stroke-width="2" stroke-linecap="round"/></svg>文明实践视频采集</div><div class="row"><span class="local">仅保存在本机</span><button id="exit">退出程序</button></div></div></header>
+<main>
+<aside class="panel">
+<div class="spread"><h2>新建任务</h2><button type="button" id="copy" class="quiet">沿用所选设置</button></div>
+<form id="config">
+<div class="field"><label><input type="checkbox" id="manual"> 用已有详情页链接补采</label></div>
+<div id="linkbox" hidden><h3 class="field"><label for="links">视频网址</label></h3><textarea id="links" rows="7" placeholder="每行粘贴一个完整视频网址"></textarea><p class="help muted">请复制视频详情页的浏览器地址，短链接请先打开再复制。只填视频，程序不检查手工导入的笔记是否为图文。</p></div>
+<div id="searchbox">
+<h3 class="field">搜索平台</h3><div class="sites">
+<label><input type="checkbox" name="site" value="dy" checked>抖音</label>
+<label><input type="checkbox" name="site" value="xhs" checked>小红书</label>
+<label><input type="checkbox" name="site" value="ks" checked>快手</label>
+<label><input type="checkbox" name="site" value="bili">哔哩哔哩</label>
+</div>
+<div class="spread field"><h3><label for="keywords">关键词</label></h3><small>每行一个，可粘贴多行</small></div>
+<textarea id="keywords" rows="5" required>新时代文明实践中心
+新时代文明实践
+文明实践站
+爱心食堂
+文化下乡</textarea>
+<div class="nums">
+<label>每平台每词视频上限<input id="limit" type="number" value="20" min="1" max="500" required></label>
+<label>每次搜索滚动上限<input id="scrolls" type="number" value="12" min="0" max="100" required></label>
+</div>
+<label class="opt"><input type="checkbox" id="detail" checked>逐条打开视频补充详情</label></div>
+<label class="opt"><input type="checkbox" id="replies">采集可见评论</label>
+<div id="commentopts" hidden><label>每条视频最多采几条评论<input id="comments" type="number" min="1" max="100" value="10" required></label><small>会自动打开详情页，耗时更长。</small></div>
+<details><summary>更多设置</summary><div class="tuning">
+<label class="opt" id="matchbox"><input id="match" type="checkbox">仅收列表文案含完整关键词的结果</label>
+<label>页面加载与滚动等待（秒）<input id="delay" type="number" value="3" min="2" max="30" required></label>
+<label>采集浏览器<select id="browser"><option value="auto">自动选择 Chrome 或 Edge</option><option value="chrome">Google Chrome</option><option value="msedge">Microsoft Edge</option><option value="chromium">Playwright Chromium</option></select></label></div></details>
+<button id="start" class="primary" type="submit">开始采集</button>
+<p class="help muted" id="estimate"></p>
+</form></aside>
+<div class="content">
+<section class="panel top">
+<div class="spread toolbar"><h2>任务进度</h2><select id="history" aria-label="选择历史任务"><option>暂无历史任务</option></select><div class="tools"><button id="zip">导出 CSV</button><button id="xlsx" class="primary">导出 Excel</button></div></div>
+<div class="metrics">
+<div class="metric"><label>已处理检索项</label><div class="value" id="progress">0 / 0</div></div>
+<div class="metric"><label>去重视频</label><div class="value" id="count">0</div></div>
+<div class="metric"><label>已采评论</label><div class="value" id="nc">0</div></div></div>
+<div class="spread"><p id="status">等待开始</p><small id="coverage"></small></div>
+<div class="bar"><div id="fill" style="width:0"></div></div><div id="hint" role="alert" hidden></div>
+<div class="actions"><button id="pause">暂停</button><button id="skip">跳过当前项</button><button id="skipSite" hidden>跳过该平台</button><button id="stop" class="danger">停止并保存</button><button id="restore">续采或重试</button></div>
+</section>
+<section class="panel"><div class="tabs"><button data-view="videos" class="selected">视频预览</button><button data-view="jobs">关键词进度</button><button data-view="logs">运行日志</button></div><div id="results" class="table"></div><div class="foot" id="foot"></div></section>
+<p id="note">首次运行建议先选一个平台，每词试采 3 条。遇到登录或验证，请在采集窗口自行处理，保留本页和启动窗口。平台只展示部分内容时，结果可能少于设定上限。</p>
+</div></main><div id="notice" role="alert" hidden></div><script src="/ui.js"></script></body></html>
